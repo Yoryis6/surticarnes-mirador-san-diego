@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+# Páginas privadas (cuentas, paneles): fuera de los buscadores. Ajustar a las del proyecto.
+Disallow: /panel
+Disallow: /mi-cuenta
+
+# Por definir con el usuario: cambiar «dominio-por-definir» cuando se compre el dominio.
+Sitemap: https://dominio-por-definir/sitemap.xml
