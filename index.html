@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Surticarnes Mirador San Diego · Carnicería con pedidos en línea</title>
+    <meta name="description" content="Pide carne de res, cerdo y pollo por libras, paga con Nequi y recógela en tu carnicería del barrio Mirador San Diego.">
+    <meta name="theme-color" content="#8b1e2d">
+    <link rel="preload" href="/public/fonts/bitter-700.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/public/fonts/source-sans-3-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/public/css/estilos.css?v=1">
+    <script src="/public/js/menu.js?v=1" defer></script>
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+    <div class="barra-superior">
+      <span aria-hidden="true">🏪</span> <strong>Recoge en la tienda</strong> ·
+      <span aria-hidden="true">📱</span> <strong>Paga con Nequi</strong>
+      <span class="barra-superior__horario">· <span aria-hidden="true">🕗</span> [DUEÑO: horario corto]</span>
+    </div>
+
+    <header class="encabezado">
+      <div class="contenedor encabezado__fila">
+        <a class="logo" href="/">Surticarnes<span>Mirador San Diego</span></a>
+
+        <nav class="menu" id="menu" aria-label="Menú principal">
+          <ul>
+            <li><a href="#catalogo">Catálogo</a></li>
+            <li><a href="#como-funciona">Cómo funciona</a></li>
+            <li><a href="#ubicacion">Ubicación</a></li>
+            <li><a href="/ingresar">Ingresar</a></li>
+          </ul>
+        </nav>
+
+        <div class="encabezado__acciones">
+          <button class="carrito-boton" type="button" id="carrito-boton">
+            <span aria-hidden="true">🛒</span>
+            <span class="carrito-boton__contador" id="carrito-contador" aria-hidden="true">0</span>
+            <span class="solo-lector" id="carrito-lector">Tu pedido: 0 productos</span>
+          </button>
+          <button class="menu-boton" type="button" id="menu-boton" aria-controls="menu" aria-expanded="false">
+            <span aria-hidden="true">☰</span>
+            <span class="solo-lector" id="menu-boton-texto">Abrir menú</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <section class="portada" aria-labelledby="portada-titulo">
+        <div class="contenedor">
+          <h1 id="portada-titulo">Carne fresca del barrio, lista para recoger</h1>
+          <p>Elige tus cortes por libras, paga con Nequi desde tu celular y pasa por ellos sin hacer fila.</p>
+          <div class="portada__acciones">
+            <a class="boton boton--claro" href="#catalogo">Ver catálogo</a>
+            <a href="#como-funciona">¿Cómo funciona?</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="confianza" aria-label="Por qué pedir con nosotros">
+        <div class="contenedor">
+          <ul>
+            <li>
+              <span class="confianza__icono" aria-hidden="true">🥩</span>
+              <div>
+                <strong>Carne fresca</strong>
+                <p>[CONFIRMAR: promesa real del dueño]</p>
+              </div>
+            </li>
+            <li>
+              <span class="confianza__icono" aria-hidden="true">🔒</span>
+              <div>
+                <strong>Pago seguro</strong>
+                <p>Pagas con Nequi; no guardamos datos de tus cuentas.</p>
+              </div>
+            </li>
+            <li>
+              <span class="confianza__icono" aria-hidden="true">⏱️</span>
+              <div>
+                <strong>Sin filas</strong>
+                <p>Tu pedido te espera listo en la tienda.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="seccion" id="catalogo" aria-labelledby="catalogo-titulo">
+        <div class="contenedor">
+          <h2 class="seccion__titulo" id="catalogo-titulo">Nuestro catálogo</h2>
+          <p class="seccion__subtitulo">Precios por libra (500 g). Pide desde media libra.</p>
+
+          <div class="filtros" id="filtros" role="group" aria-label="Filtrar por categoría">
+            <button class="filtro" type="button" aria-pressed="true">Todo</button>
+          </div>
+
+          <p class="catalogo__estado" id="catalogo-estado" role="status">Cargando productos…</p>
+          <ul class="productos" id="productos"></ul>
+        </div>
+      </section>
+
+      <section class="seccion" id="como-funciona" aria-labelledby="como-titulo">
+        <div class="contenedor">
+          <h2 class="seccion__titulo" id="como-titulo">Así de fácil es pedir</h2>
+          <ol class="pasos">
+            <li class="paso">
+              <div class="paso__icono" aria-hidden="true">🛒</div>
+              <h3>1. Elige</h3>
+              <p>Escoge tus productos y cuánto quieres, desde media libra.</p>
+            </li>
+            <li class="paso">
+              <div class="paso__icono" aria-hidden="true">📱</div>
+              <h3>2. Paga con Nequi</h3>
+              <p>Confirma el pago en tu celular. Rápido y seguro.</p>
+            </li>
+            <li class="paso">
+              <div class="paso__icono" aria-hidden="true">🏪</div>
+              <h3>3. Recoge</h3>
+              <p>Te avisamos cuando esté listo y pasas por él a la tienda.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="seccion ubicacion" id="ubicacion" aria-labelledby="ubicacion-titulo">
+        <div class="contenedor">
+          <h2 class="seccion__titulo" id="ubicacion-titulo">Visítanos</h2>
+          <div class="ubicacion__datos">
+            <p><strong>Dirección</strong>[DUEÑO: dirección, barrio y ciudad]</p>
+            <p><strong>Horario</strong>[DUEÑO: horario completo]</p>
+            <p><strong>Contacto</strong>[DUEÑO: teléfono o WhatsApp]</p>
+          </div>
+          <!-- Cuando el dueño dé la dirección, cambiar el enlace por el de Google Maps de la tienda. -->
+          <a class="boton boton--secundario" href="https://www.google.com/maps" target="_blank" rel="noopener">Cómo llegar</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="pie">
+      <div class="contenedor">
+        <div class="pie__columnas">
+          <div>
+            <p class="pie__marca">Surticarnes Mirador San Diego</p>
+            <p>Carnes frescas para tu familia, en el barrio de siempre.</p>
+          </div>
+          <div>
+            <h2>Visítanos</h2>
+            <p>[DUEÑO: dirección]</p>
+            <p>[DUEÑO: horario]</p>
+          </div>
+          <div>
+            <h2>Contacto</h2>
+            <p>[DUEÑO: teléfono o WhatsApp]</p>
+          </div>
+          <div>
+            <h2>Información</h2>
+            <ul>
+              <li><a href="/privacidad">Política de privacidad</a></li>
+              <li><a href="/condiciones">Condiciones de compra</a></li>
+            </ul>
+          </div>
+        </div>
+        <p class="pie__legal">Pagos protegidos con Nequi · © 2026 Surticarnes Mirador San Diego. Todos los derechos reservados.</p>
+      </div>
+    </footer>
+  </body>
+</html>
