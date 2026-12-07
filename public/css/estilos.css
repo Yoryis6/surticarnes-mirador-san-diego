@@ -113,6 +113,12 @@ a:hover {
   outline-offset: 2px;
 }
 
+/* Lo marcado «hidden» se oculta siempre, aunque otra regla le dé display: flex o grid
+   (sin esto, la barra del pedido y el pie del carrito aparecían estando vacíos). */
+[hidden] {
+  display: none !important;
+}
+
 /* Texto solo para lectores de pantalla (invisible en pantalla). */
 .solo-lector {
   position: absolute;
@@ -598,6 +604,185 @@ a:hover {
   box-shadow: 0 0 0 3px var(--dorado);
 }
 
+/* Espacio de la foto mientras no haya foto real: icono grande centrado. */
+.producto__foto--vacia {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+}
+
+/* Categoría y etiquetas en una sola fila que baja de línea si no cabe. */
+.producto__fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Etiqueta «Ejemplo»: gris para que no se confunda con un estado del pedido. */
+.etiqueta--ejemplo {
+  background: var(--gris);
+}
+
+/* Aviso «La cantidad mínima es media libra» en ocre (contraste 5,51:1). */
+.producto__aviso {
+  margin: 0;
+  min-height: 1.4em;
+  color: var(--ocre);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.producto__aviso:empty {
+  min-height: 0;
+}
+.producto__subtotal,
+.producto__precio {
+  margin: 0;
+}
+
+/* ---------- Panel «Tu pedido» ---------- */
+
+/* Panel pegado a la derecha y de alto completo; en celular ocupa toda la pantalla. */
+.carrito {
+  margin: 0 0 0 auto;
+  width: min(420px, 100%);
+  max-width: 100%;
+  height: 100%;
+  max-height: 100%;
+  padding: 0;
+  border: 0;
+  background: var(--crema);
+  color: var(--carbon);
+}
+.carrito[open] {
+  display: flex;
+  flex-direction: column;
+}
+/* Fondo oscuro detrás del panel. */
+.carrito::backdrop {
+  background: rgba(43, 36, 32, 0.55);
+}
+.carrito__cabeza {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  background: var(--blanco);
+  border-bottom: 1px solid var(--arena);
+}
+.carrito__cabeza h2 {
+  margin: 0;
+  color: var(--vino);
+  font-size: 1.4rem;
+}
+.carrito__cerrar {
+  width: var(--toque-min);
+  height: var(--toque-min);
+  border: 1px solid var(--arena);
+  border-radius: var(--radio);
+  background: var(--blanco);
+  color: var(--carbon);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+.carrito__vacio {
+  padding: 2rem 1.25rem;
+  text-align: center;
+  color: var(--gris);
+}
+/* La lista se desplaza sola si hay muchos productos; el total queda siempre visible abajo. */
+.carrito__lineas {
+  list-style: none;
+  margin: 0;
+  padding: 0.5rem 1.25rem;
+  flex: 1;
+  overflow-y: auto;
+}
+.carrito__linea {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--arena);
+}
+.carrito__nombre {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-weight: 600;
+}
+.carrito__subtotal {
+  margin: 0;
+  font-family: var(--letra-titulos);
+  font-weight: 700;
+  color: var(--vino);
+  text-align: right;
+}
+.carrito__quitar {
+  grid-column: 1 / -1;
+  justify-self: start;
+  min-height: var(--toque-min);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--rojo-error);
+  font-family: var(--letra-texto);
+  font-size: 0.95rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.carrito__pie {
+  padding: 1rem 1.25rem 1.5rem;
+  background: var(--blanco);
+  border-top: 1px solid var(--arena);
+  display: grid;
+  gap: 0.75rem;
+}
+.carrito__pie p {
+  margin: 0;
+}
+.carrito__total {
+  font-size: 1.15rem;
+}
+.carrito__total strong {
+  font-family: var(--letra-titulos);
+  color: var(--vino);
+}
+.carrito__nota {
+  color: var(--gris);
+  font-size: 0.9rem;
+}
+
+/* ---------- Barra fija del pedido (solo celular y tableta) ---------- */
+
+/* Siempre a la vista para ir a pagar sin subir hasta el encabezado. */
+.barra-pedido {
+  position: fixed;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  padding: 0.6rem 1.25rem;
+  border: 0;
+  border-radius: var(--radio);
+  background: var(--vino);
+  color: var(--blanco);
+  font-family: var(--letra-titulos);
+  font-weight: 600;
+  font-size: 1.05rem;
+  box-shadow: 0 6px 20px rgba(43, 36, 32, 0.3);
+  cursor: pointer;
+}
+/* Espacio abajo para que la barra no tape el pie de página. */
+body.con-barra-pedido {
+  padding-bottom: 5rem;
+}
+
 /* ---------- Cómo funciona ---------- */
 
 .pasos {
@@ -722,6 +907,13 @@ a:hover {
   /* El menú se muestra siempre en línea y el botón de menú desaparece. */
   .menu-boton {
     display: none;
+  }
+  /* En computador no hace falta la barra fija: el carrito está en el encabezado. */
+  .barra-pedido {
+    display: none !important;
+  }
+  body.con-barra-pedido {
+    padding-bottom: 0;
   }
   .menu {
     display: block;

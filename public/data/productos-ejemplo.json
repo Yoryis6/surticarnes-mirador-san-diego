@@ -1,0 +1,8 @@
+[
+  { "id": "ejemplo-1", "nombre": "Corte de res (ejemplo)", "categoria": "Res", "precioLibra": 10000, "disponible": true, "foto": "" },
+  { "id": "ejemplo-2", "nombre": "Carne molida (ejemplo)", "categoria": "Res", "precioLibra": 9000, "disponible": true, "foto": "" },
+  { "id": "ejemplo-3", "nombre": "Corte de cerdo (ejemplo)", "categoria": "Cerdo", "precioLibra": 8000, "disponible": true, "foto": "" },
+  { "id": "ejemplo-4", "nombre": "Costilla de cerdo (ejemplo)", "categoria": "Cerdo", "precioLibra": 7000, "disponible": false, "foto": "" },
+  { "id": "ejemplo-5", "nombre": "Pechuga de pollo (ejemplo)", "categoria": "Pollo", "precioLibra": 6000, "disponible": true, "foto": "" },
+  { "id": "ejemplo-6", "nombre": "Chorizo (ejemplo)", "categoria": "Embutidos", "precioLibra": 5000, "disponible": true, "foto": "" }
+]

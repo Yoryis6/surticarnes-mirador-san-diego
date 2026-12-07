@@ -10,6 +10,8 @@
     <link rel="preload" href="/public/fonts/source-sans-3-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/public/css/estilos.css?v=1">
     <script src="/public/js/menu.js?v=1" defer></script>
+    <script src="/public/js/carrito.js?v=1" defer></script>
+    <script src="/public/js/catalogo.js?v=1" defer></script>
   </head>
   <body>
     <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -165,5 +167,36 @@
         <p class="pie__legal">Pagos protegidos con Nequi · © 2026 Surticarnes Mirador San Diego. Todos los derechos reservados.</p>
       </div>
     </footer>
+
+    <!-- Panel «Tu pedido»: lo abre y llena public/js/carrito.js -->
+    <dialog class="carrito" id="carrito" aria-labelledby="carrito-titulo">
+      <div class="carrito__cabeza">
+        <h2 id="carrito-titulo">Tu pedido</h2>
+        <button class="carrito__cerrar" type="button" id="carrito-cerrar">
+          <span aria-hidden="true">✕</span>
+          <span class="solo-lector">Cerrar tu pedido</span>
+        </button>
+      </div>
+
+      <div class="carrito__vacio" id="carrito-vacio">
+        <p>Tu pedido está vacío. Agrega productos desde el catálogo.</p>
+        <a class="boton boton--secundario" href="#catalogo" id="carrito-ver-catalogo">Ver catálogo</a>
+      </div>
+
+      <ul class="carrito__lineas" id="carrito-lineas"></ul>
+
+      <div class="carrito__pie" id="carrito-pie" hidden>
+        <p class="carrito__total">Total aproximado: <strong id="carrito-total">$0</strong></p>
+        <p class="carrito__nota">El total final se confirma antes de pagar, con los precios del día.</p>
+        <p class="mensaje mensaje--aviso">Para hacer tu pedido necesitas una cuenta. Tu pedido se guarda mientras ingresas.</p>
+        <a class="boton" href="/ingresar">Continuar con el pago</a>
+      </div>
+    </dialog>
+
+    <!-- Barra fija del celular: aparece cuando hay productos en el pedido -->
+    <button class="barra-pedido" type="button" id="barra-pedido" hidden>
+      <span>Ver pedido (<span id="barra-cantidad">0</span>)</span>
+      <strong id="barra-total">$0</strong>
+    </button>
   </body>
 </html>
