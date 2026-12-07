@@ -48,8 +48,9 @@ Una vez que yo responda, propone cómo quedaría la **Sección 2** y espera mi c
   - **Un solo administrador** maneja el panel: productos, precios, disponibilidad y estado de los pedidos (pagado → listo para recoger → entregado). Los clientes nunca pueden cambiar precios ni estados.
   - Acción principal (CTA) del visitante: registrarse y hacer un pedido pagado con Nequi.
 - **Estilo Visual:**
-  - Paleta: por definir con el usuario (propuesta de partida: rojo vino, crema y gris oscuro, sin fijar hasta su aprobación). Cuando se defina, no cambiarla sin permiso del usuario.
-  - Tipografías: por definir con el usuario (con licencia libre, alojadas en el propio sitio).
+  - Paleta (aprobada por el usuario el 2026-12-07; no cambiarla sin su permiso): rojo vino `#8B1E2D` (principal), vino oscuro `#6E1723` (al pasar el mouse o presionar), crema `#FBF6EE` (fondo), blanco `#FFFFFF` (tarjetas), carbón `#2B2420` (texto y pie), gris cálido `#6B5F57` (texto secundario), arena `#E6DCCF` (bordes), verde `#2E6B3F` (éxito, «Pagado»), ocre `#8A5A00` (avisos), rojo error `#B42318`, dorado `#E8B04B` (detalles sobre fondo oscuro). Contrastes comprobados en `docs/fase-1-estrategia-diseno.md`.
+  - Tipografías (aprobadas el 2026-12-07): **Bitter** 600/700 para títulos, precios y botones, y **Source Sans 3** 400/600 para el texto. Licencia OFL, en `.woff2` dentro de `public/fonts/`.
+  - Mapa del sitio, recorrido del cliente, estados del pedido y componentes: `docs/fase-1-estrategia-diseno.md` (aprobado el 2026-12-07).
   - Sitios de referencia: https://meat-shop-theme.myshopify.com/ (elegido por el usuario el 2026-12-07). Se toman **ideas de estructura**, no su diseño, textos ni imágenes (es un tema comercial de Shopify): barra superior con un aviso corto, encabezado con logo, menú, «Mi cuenta» y carrito, portada grande con un botón de acción, cuadrícula de productos populares, franja de calidad y confianza con iconos y pie con contacto y medios de pago. Se adapta: precio por libra y selector desde media libra en cada tarjeta, «Recoge en tienda» y «Paga con Nequi» bien visibles. No aplica: envíos, devoluciones, lista de deseos, blog ni boletín. Los testimonios solo se usan si son reales y autorizados.
 - **Nivel de Guía:** paso a paso, sin asumir conocimientos previos: el usuario está aprendiendo (confirmado el 2026-12-07; ver sección 3).
 
