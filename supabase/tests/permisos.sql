@@ -164,6 +164,117 @@ where schemaname = 'public' and 'anon' = any (roles)
 -- select 'El cliente A ve su solicitud', case when count(*) = 1 then 'OK' else 'FALLA' end, count(*) || ' visibles'
 -- from public.solicitudes where mensaje = 'PRUEBA-A';
 
+-- ===================================================== Surticarnes: datos de prueba
+-- Migración: supabase/migrations/20261207120000_tienda_inicial.sql
+-- Al crear los usuarios de arriba, el disparador ya les creó su perfil (vacío).
+select pg_temp.salir();
+insert into auth.users (id, email, aud, role, email_confirmed_at) values
+  ('00000000-0000-0000-0000-0000000000ad', 'admin@prueba.co', 'authenticated', 'authenticated', now());
+update public.perfiles set nombre = 'PRUEBA Admin', es_admin = true
+  where id = '00000000-0000-0000-0000-0000000000ad';
+update public.perfiles set nombre = 'PRUEBA Cliente A', celular = '3000000001'
+  where id = '00000000-0000-0000-0000-00000000c0a1';
+update public.perfiles set nombre = 'PRUEBA Cliente B', celular = '3000000002'
+  where id = '00000000-0000-0000-0000-00000000c0b2';
+
+insert into public.productos (id, nombre, categoria, precio_libra, disponible, visible) values
+  ('00000000-0000-0000-0000-0000000000f1', 'PRUEBA-visible', 'PRUEBA', 10000, true, true),
+  ('00000000-0000-0000-0000-0000000000f2', 'PRUEBA-agotado', 'PRUEBA', 8000, false, true),
+  ('00000000-0000-0000-0000-0000000000f3', 'PRUEBA-oculto', 'PRUEBA', 9000, true, false);
+
+-- ===================================================== Surticarnes: visitante sin sesión
+select pg_temp.visitante();
+insert into r (prueba, resultado, detalle)
+select 'Visitante ve el catálogo visible (incluido lo agotado)',
+  case when count(*) = 2 then 'OK' else 'FALLA' end, count(*) || ' visibles'
+from public.productos where nombre in ('PRUEBA-visible', 'PRUEBA-agotado');
+select pg_temp.sin_lectura('Visitante NO ve productos ocultos',
+  'select count(*) from public.productos where nombre = ''PRUEBA-oculto''');
+select pg_temp.sin_escritura('Visitante NO crea productos',
+  'insert into public.productos (nombre, categoria, precio_libra) values (''PRUEBA-X'', ''PRUEBA'', 1000)');
+select pg_temp.sin_escritura('Visitante NO cambia precios',
+  'update public.productos set precio_libra = 100 where nombre = ''PRUEBA-visible''');
+select pg_temp.sin_lectura('Visitante NO ve perfiles', 'select count(*) from public.perfiles');
+select pg_temp.sin_lectura('Visitante NO ve pedidos', 'select count(*) from public.pedidos');
+select pg_temp.sin_escritura('Visitante NO crea pedidos',
+  'select public.crear_pedido(''[{"producto_id":"00000000-0000-0000-0000-0000000000f1","medias":1}]'')');
+
+-- ===================================================== Surticarnes: cliente A
+select pg_temp.salir();
+select pg_temp.entrar('00000000-0000-0000-0000-00000000c0a1');
+-- Estas tres van ANTES de su primer pedido: si no, las bloquearía la regla de
+-- «un pedido sin pagar a la vez» y no probarían lo que dicen.
+select pg_temp.sin_escritura('Cliente NO pide menos de media libra',
+  'select public.crear_pedido(''[{"producto_id":"00000000-0000-0000-0000-0000000000f1","medias":0}]'')');
+select pg_temp.sin_escritura('Cliente NO pide productos agotados',
+  'select public.crear_pedido(''[{"producto_id":"00000000-0000-0000-0000-0000000000f2","medias":1}]'')');
+select pg_temp.sin_escritura('Cliente NO pide productos ocultos',
+  'select public.crear_pedido(''[{"producto_id":"00000000-0000-0000-0000-0000000000f3","medias":1}]'')');
+select pg_temp.con_permiso('Cliente A crea un pedido (1,5 lb)',
+  'select public.crear_pedido(''[{"producto_id":"00000000-0000-0000-0000-0000000000f1","medias":3}]'', ''PRUEBA-pedido'')');
+insert into r (prueba, resultado, detalle)
+select 'El servidor calcula el total (1,5 lb a $10.000 = $15.000)',
+  case when count(*) = 1 then 'OK' else 'FALLA' end, coalesce(max(total)::text, 'sin pedido')
+from public.pedidos where indicaciones = 'PRUEBA-pedido' and total = 15000 and estado = 'esperando_pago';
+insert into r (prueba, resultado, detalle)
+select 'Cliente A ve los productos de su pedido',
+  case when count(*) = 1 then 'OK' else 'FALLA' end, count(*) || ' visibles'
+from public.pedido_items i join public.pedidos p on p.id = i.pedido_id
+where p.indicaciones = 'PRUEBA-pedido';
+select pg_temp.sin_escritura('Cliente NO abre un segundo pedido sin pagar el primero',
+  'select public.crear_pedido(''[{"producto_id":"00000000-0000-0000-0000-0000000000f1","medias":1}]'')');
+select pg_temp.sin_escritura('Cliente NO crea pedidos sin pasar por el servidor',
+  'insert into public.pedidos (cliente_id, total) values (''00000000-0000-0000-0000-00000000c0a1'', 1)');
+select pg_temp.sin_escritura('Cliente NO se marca su pedido como pagado',
+  'update public.pedidos set estado = ''pagado'' where indicaciones = ''PRUEBA-pedido''');
+select pg_temp.sin_escritura('Cliente NO cambia el total de su pedido',
+  'update public.pedidos set total = 1 where indicaciones = ''PRUEBA-pedido''');
+select pg_temp.sin_escritura('Cliente NO usa la función del administrador',
+  'select public.cambiar_estado_pedido((select max(id) from public.pedidos), ''cancelado'')');
+select pg_temp.sin_escritura('Cliente NO se vuelve administrador',
+  'update public.perfiles set es_admin = true where id = ''00000000-0000-0000-0000-00000000c0a1''');
+select pg_temp.sin_escritura('Cliente NO cambia precios',
+  'update public.productos set precio_libra = 100 where nombre = ''PRUEBA-visible''');
+select pg_temp.con_permiso('Cliente A cambia su propio nombre',
+  'update public.perfiles set nombre = ''PRUEBA Cliente A2'' where id = ''00000000-0000-0000-0000-00000000c0a1''');
+
+-- ===================================================== Surticarnes: cliente B
+select pg_temp.salir();
+select pg_temp.entrar('00000000-0000-0000-0000-00000000c0b2');
+select pg_temp.sin_lectura('Cliente B NO ve el pedido de A',
+  'select count(*) from public.pedidos where indicaciones = ''PRUEBA-pedido''');
+select pg_temp.sin_lectura('Cliente B NO ve los productos del pedido de A',
+  'select count(*) from public.pedido_items i join public.productos pr on pr.id = i.producto_id where pr.nombre = ''PRUEBA-visible''');
+select pg_temp.sin_lectura('Cliente B NO ve el perfil de A',
+  'select count(*) from public.perfiles where id = ''00000000-0000-0000-0000-00000000c0a1''');
+select pg_temp.sin_escritura('Cliente B NO cambia el perfil de A',
+  'update public.perfiles set nombre = ''hackeado'' where id = ''00000000-0000-0000-0000-00000000c0a1''');
+
+-- ===================================================== Surticarnes: administrador
+select pg_temp.salir();
+select pg_temp.entrar('00000000-0000-0000-0000-0000000000ad');
+insert into r (prueba, resultado, detalle)
+select 'Admin ve el pedido de A', case when count(*) = 1 then 'OK' else 'FALLA' end, count(*) || ' visibles'
+from public.pedidos where indicaciones = 'PRUEBA-pedido';
+insert into r (prueba, resultado, detalle)
+select 'Admin ve los productos ocultos', case when count(*) = 1 then 'OK' else 'FALLA' end, count(*) || ' visibles'
+from public.productos where nombre = 'PRUEBA-oculto';
+select pg_temp.con_permiso('Admin cambia un precio',
+  'update public.productos set precio_libra = 11000 where nombre = ''PRUEBA-visible''');
+select pg_temp.sin_escritura('Admin NO marca «pagado» (solo lo hace el pago)',
+  'select public.cambiar_estado_pedido((select id from public.pedidos where indicaciones = ''PRUEBA-pedido''), ''pagado'')');
+select pg_temp.sin_escritura('Admin NO salta de «esperando pago» a «listo»',
+  'select public.cambiar_estado_pedido((select id from public.pedidos where indicaciones = ''PRUEBA-pedido''), ''listo'')');
+-- Se simula la confirmación del pago como dueño (lo que hará la función de Nequi).
+select pg_temp.salir();
+update public.pedidos set estado = 'pagado', pagado_en = now() where indicaciones = 'PRUEBA-pedido';
+select pg_temp.entrar('00000000-0000-0000-0000-0000000000ad');
+select pg_temp.con_permiso('Admin pasa un pedido pagado a «listo para recoger»',
+  'select public.cambiar_estado_pedido((select id from public.pedidos where indicaciones = ''PRUEBA-pedido''), ''listo'')');
+insert into r (prueba, resultado, detalle)
+select 'El pedido quedó «listo» con su fecha', case when count(*) = 1 then 'OK' else 'FALLA' end, count(*) || ' pedidos'
+from public.pedidos where indicaciones = 'PRUEBA-pedido' and estado = 'listo' and listo_en is not null;
+
 -- ===================================================== Resultado
 select pg_temp.salir();
 select n, resultado, prueba, detalle from r order by n;

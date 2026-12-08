@@ -17,7 +17,15 @@ Tienda en línea de la carnicería Surticarnes Mirador San Diego para los vecino
 `bash scripts/build-site.sh` arma `dist/`; Cloudflare Pages publica solo cada envío a `main`. GitHub Actions: `mantenimiento.yml` (revisiones automáticas, ver `docs/mantenimiento.md`).
 
 ## Datos (Supabase)
-- Tablas principales (propuesta; se confirman en la Fase 3): `productos` (nombre, precio por libra, disponible), `perfiles` (datos del cliente y si es administrador), `pedidos` (cliente, total, estado, referencia de pago) y `pedido_items` (producto, libras, precio del momento).
+- Tablas (migración `20261207120000_tienda_inicial.sql`):
+  - `perfiles`: nombre, celular y `es_admin`; se crea solo al registrarse.
+  - `productos`: precio por libra, `disponible` (falso = agotado) y `visible` (falso = oculto).
+  - `pedidos`: número, total, estado y fechas de cada estado.
+  - `pedido_items`: cantidad en medias libras y copia del nombre y del precio del momento.
+- Funciones del servidor:
+  - `crear_pedido(items, indicaciones)`: valida y calcula el total con los precios de la base, y permite un solo pedido sin pagar a la vez.
+  - `cambiar_estado_pedido(pedido, estado)`: solo el administrador, con los pasos pagado → listo → entregado, o cancelado.
+  - `es_admin()`: dice si quien llama es el administrador.
 - Roles de usuario: visitante (ve el catálogo), cliente registrado (hace y ve sus propios pedidos) y un administrador (productos, precios y estados).
 - El total y el estado «pagado» los pone el servidor: el total con una función de la base y el pago con una función de Supabase que recibe la confirmación de Nequi.
 - Seguridad: RLS en todas las tablas; pruebas en `supabase/tests/permisos.sql`.
