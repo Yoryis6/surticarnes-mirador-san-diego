@@ -348,6 +348,22 @@ a:hover {
   color: var(--vino);
 }
 
+/* Nombre del cliente en el menú («👤 José»): un nombre largo se corta con «…» en vez de
+   empujar el carrito fuera de la pantalla. */
+.enlace-cuenta--usuario {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+}
+.enlace-cuenta__nombre {
+  display: inline-block;
+  max-width: 14ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
 /* Acciones de la derecha: carrito y menú. */
 .encabezado__acciones {
   display: flex;
@@ -883,6 +899,181 @@ body.con-barra-pedido {
   opacity: 0.85;
 }
 
+/* ---------- Formularios (Ingresar, Crear cuenta, Nueva contraseña) ---------- */
+
+/* Cada campo con su etiqueta arriba y su error abajo, separado del siguiente. */
+.campo {
+  display: grid;
+  gap: 0.35rem;
+  margin-bottom: 1.1rem;
+}
+.campo label {
+  font-weight: 600;
+}
+
+/* Cajas de texto de 48 px de alto y letra de 17 px: se tocan fácil y el celular no
+   hace zoom al escribir (pasa con letra menor a 16 px). */
+.campo input[type="text"],
+.campo input[type="email"],
+.campo input[type="tel"],
+.campo input[type="password"] {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.6rem 0.85rem;
+  border: 1.5px solid var(--gris);
+  border-radius: 10px;
+  background: var(--blanco);
+  color: var(--carbon);
+  font: inherit;
+}
+.campo input:focus {
+  border-color: var(--vino);
+}
+
+/* Campo con error: borde rojo (además del texto, para no depender solo del color). */
+.campo input[aria-invalid="true"] {
+  border-color: var(--rojo-error);
+  border-width: 2px;
+}
+
+/* Ayuda en gris debajo del campo. */
+.campo__ayuda {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--gris);
+}
+
+/* Error del campo en rojo; vacío no ocupa espacio. */
+.campo__error {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--rojo-error);
+}
+.campo__error:empty {
+  display: none;
+}
+
+/* Contraseña con el botón «Mostrar» dentro de la misma fila. */
+.campo__clave {
+  position: relative;
+}
+.campo__clave input {
+  padding-right: 6rem;
+}
+.campo__mostrar {
+  position: absolute;
+  top: 50%;
+  right: 0.35rem;
+  transform: translateY(-50%);
+  min-height: 40px;
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--vino);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.campo__mostrar:hover {
+  background: var(--crema);
+}
+
+/* Casilla «Acepto…»: la casilla a la izquierda y el texto al lado, alineados arriba. */
+.campo--casilla {
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  column-gap: 0.6rem;
+}
+.campo--casilla input {
+  width: 22px;
+  height: 22px;
+  margin: 0.15rem 0 0;
+  accent-color: var(--vino);
+}
+.campo--casilla label {
+  font-weight: 400;
+}
+.campo--casilla .campo__error {
+  grid-column: 1 / -1;
+}
+
+/* Los mensajes dentro de los formularios dejan aire con lo que sigue. */
+.acceso .mensaje {
+  margin: 0 0 1rem;
+}
+.acceso .mensaje p {
+  margin: 0 0 0.75rem;
+}
+
+/* ---------- Página Ingresar ---------- */
+
+/* Caja blanca centrada y angosta: un formulario largo se lee mejor en una sola columna. */
+.acceso {
+  padding: 2rem 0 3rem;
+}
+.acceso__caja {
+  max-width: 460px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem;
+  border: 1px solid var(--arena);
+  border-radius: var(--radio);
+  background: var(--blanco);
+  box-shadow: var(--sombra);
+}
+.acceso__titulo {
+  margin: 0 0 0.5rem;
+  font-size: 1.6rem;
+}
+.acceso__frase {
+  margin: 0 0 1.25rem;
+  color: var(--gris);
+}
+
+/* Botón de enviar a todo el ancho: en celular se alcanza con el pulgar. */
+.acceso__enviar {
+  width: 100%;
+}
+.acceso__acciones {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+/* Enlaces de abajo («¿Olvidaste tu contraseña?») uno debajo del otro, con espacio para tocar. */
+.acceso__enlaces {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1.25rem 0 0;
+  text-align: center;
+}
+
+/* Pestañas «Ingresar / Crear cuenta»: dos mitades; la activa se marca con fondo vino
+   (no solo con color de texto). */
+.pestanas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 1.5rem;
+  border: 1.5px solid var(--vino);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.pestana {
+  min-height: var(--toque-min);
+  border: 0;
+  background: var(--blanco);
+  color: var(--vino);
+  font-family: var(--letra-titulos);
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.pestana[aria-selected="true"] {
+  background: var(--vino);
+  color: var(--blanco);
+}
+
 /* ---------- Tabletas (600 px o más) ---------- */
 @media (min-width: 600px) {
   /* Dos columnas de productos y de datos de ubicación. */
@@ -899,6 +1090,10 @@ body.con-barra-pedido {
   }
   .barra-superior__horario {
     display: inline;
+  }
+  /* Más aire dentro de la caja de Ingresar cuando hay espacio. */
+  .acceso__caja {
+    padding: 2rem;
   }
 }
 

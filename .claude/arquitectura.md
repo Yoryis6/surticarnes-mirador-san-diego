@@ -7,10 +7,13 @@ Tienda en línea de la carnicería Surticarnes Mirador San Diego para los vecino
 
 ## Cómo está hecho
 - Stack: páginas HTML/CSS estáticas + JavaScript propio, Supabase (base de datos, cuentas y funciones del servidor), Cloudflare Pages, correos con Brevo, pagos con Nequi (integración por definir).
-- Páginas (propuesta; se confirma en la Fase 1):
-  - Públicas: inicio con catálogo y precios (`index.html`), ingresar / registrarse (`ingresar.html`), políticas (privacidad y términos).
-  - Privadas (sesión + RLS, `no-store` y `noindex`): `mi-cuenta` (carrito, pago y pedidos del cliente) y `panel` (administrador).
+- Páginas:
+  - Públicas: inicio con catálogo y precios (`index.html`), ingresar / crear cuenta / recuperar contraseña (`ingresar.html`), políticas (privacidad y condiciones, por hacer).
+  - `nueva-clave.html`: adonde llega el enlace de recuperación del correo (`no-store` y `noindex`).
+  - Privadas (sesión + RLS, `no-store` y `noindex`): `mi-cuenta` (pago y pedidos del cliente) y `panel` (administrador), por hacer.
 - Código propio: `public/js/` · Estilos: `public/css/` · Imágenes: `public/img/` · Datos públicos: `public/data/`.
+- Sesión: `public/js/vendor/supabase-2.120.0.js` (librería oficial, copia propia porque la CSP solo permite scripts del sitio; verificada con la huella de npm) + `public/js/sesion.js` (conexión con la clave pública, `window.Sesion`, traduce errores al español y cambia «Ingresar» por «Mi cuenta»). Orden de carga en cada página: librería → `sesion.js` → script de la página.
+- Revisión local: `python scripts/servidor-local.py` → http://127.0.0.1:8765 (abre direcciones sin «.html» y aplica la CSP de `_headers`, como Cloudflare).
 - Archivos que no se editan a mano: `dist/`, `build/`, las migraciones ya aplicadas, `LEEME-PLANTILLA.md` y `originales/` (los mismos de `.claude/hooks/proteger.py`).
 
 ## Publicación

@@ -48,3 +48,12 @@
 /mi-cuenta.html
   X-Robots-Tag: noindex, nofollow
   Cache-Control: no-store
+
+# Nueva contraseña: llega con el enlace temporal del correo; no se guarda ni se indexa.
+/nueva-clave
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+
+/nueva-clave.html
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Nueva contraseña · Surticarnes</title>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#8b1e2d">
+    <link rel="preload" href="/public/fonts/bitter-700.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/public/fonts/source-sans-3-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/public/css/estilos.css?v=3">
+    <script src="/public/js/menu.js?v=1" defer></script>
+    <script src="/public/js/vendor/supabase-2.120.0.js" defer></script>
+    <script src="/public/js/sesion.js?v=3" defer></script>
+    <script src="/public/js/nueva-clave.js?v=1" defer></script>
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+    <header class="encabezado">
+      <div class="contenedor encabezado__fila">
+        <a class="logo" href="/">Surticarnes<span>Mirador San Diego</span></a>
+
+        <nav class="menu" id="menu" aria-label="Menú principal">
+          <ul>
+            <li><a href="/#catalogo">Catálogo</a></li>
+            <li><a href="/#como-funciona">Cómo funciona</a></li>
+            <li><a href="/#ubicacion">Ubicación</a></li>
+            <li><a href="/ingresar" id="enlace-cuenta">Ingresar</a></li>
+          </ul>
+        </nav>
+
+        <div class="encabezado__acciones">
+          <button class="menu-boton" type="button" id="menu-boton" aria-controls="menu" aria-expanded="false">
+            <span aria-hidden="true">☰</span>
+            <span class="solo-lector" id="menu-boton-texto">Abrir menú</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="contenido" class="acceso">
+      <div class="contenedor">
+        <div class="acceso__caja">
+          <h1 class="acceso__titulo">Crea tu nueva contraseña</h1>
+
+          <p class="acceso__frase" id="clave-cargando" role="status">Revisando tu enlace…</p>
+
+          <!-- Enlace vencido, ya usado o página abierta sin enlace. -->
+          <div id="clave-sin-enlace" hidden>
+            <p class="mensaje mensaje--aviso">Ese enlace ya venció o ya se usó. Pide uno nuevo y ábrelo apenas te llegue.</p>
+            <a class="boton acceso__enviar" href="/ingresar#recuperar">Pedir un enlace nuevo</a>
+          </div>
+
+          <form id="form-clave" novalidate hidden>
+            <div class="campo">
+              <label for="clave-nueva">Nueva contraseña</label>
+              <div class="campo__clave">
+                <input id="clave-nueva" name="clave" type="password" autocomplete="new-password" minlength="8" maxlength="72" required aria-describedby="clave-nueva-ayuda clave-nueva-error">
+                <button class="campo__mostrar" type="button" aria-controls="clave-nueva" aria-pressed="false">Mostrar</button>
+              </div>
+              <p class="campo__ayuda" id="clave-nueva-ayuda">Mínimo 8 caracteres.</p>
+              <p class="campo__error" id="clave-nueva-error"></p>
+            </div>
+            <p class="mensaje mensaje--error" id="clave-error" role="alert" hidden></p>
+            <button class="boton acceso__enviar" type="submit">Guardar contraseña</button>
+          </form>
+
+          <div id="clave-lista" hidden>
+            <p class="mensaje mensaje--exito" role="status">Tu contraseña se cambió. Ya puedes ingresar.</p>
+            <a class="boton acceso__enviar" href="/ingresar">Ingresar</a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="pie">
+      <div class="contenedor">
+        <p class="pie__legal">Pagos protegidos con Nequi · © 2026 Surticarnes Mirador San Diego. Todos los derechos reservados.</p>
+      </div>
+    </footer>
+  </body>
+</html>

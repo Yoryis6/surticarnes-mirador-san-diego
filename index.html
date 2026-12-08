@@ -8,8 +8,10 @@
     <meta name="theme-color" content="#8b1e2d">
     <link rel="preload" href="/public/fonts/bitter-700.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/public/fonts/source-sans-3-400.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/public/css/estilos.css?v=1">
+    <link rel="stylesheet" href="/public/css/estilos.css?v=3">
     <script src="/public/js/menu.js?v=1" defer></script>
+    <script src="/public/js/vendor/supabase-2.120.0.js" defer></script>
+    <script src="/public/js/sesion.js?v=3" defer></script>
     <script src="/public/js/carrito.js?v=1" defer></script>
     <script src="/public/js/catalogo.js?v=1" defer></script>
   </head>
@@ -31,7 +33,7 @@
             <li><a href="#catalogo">Catálogo</a></li>
             <li><a href="#como-funciona">Cómo funciona</a></li>
             <li><a href="#ubicacion">Ubicación</a></li>
-            <li><a href="/ingresar">Ingresar</a></li>
+            <li><a href="/ingresar" id="enlace-cuenta">Ingresar</a></li>
           </ul>
         </nav>
 
@@ -188,8 +190,8 @@
       <div class="carrito__pie" id="carrito-pie" hidden>
         <p class="carrito__total">Total aproximado: <strong id="carrito-total">$0</strong></p>
         <p class="carrito__nota">El total final se confirma antes de pagar, con los precios del día.</p>
-        <p class="mensaje mensaje--aviso">Para hacer tu pedido necesitas una cuenta. Tu pedido se guarda mientras ingresas.</p>
-        <a class="boton" href="/ingresar">Continuar con el pago</a>
+        <p class="mensaje mensaje--aviso" id="carrito-aviso-cuenta">Para hacer tu pedido necesitas una cuenta. Tu pedido se guarda mientras ingresas.</p>
+        <a class="boton" href="/ingresar" id="carrito-continuar">Continuar con el pago</a>
       </div>
     </dialog>
 

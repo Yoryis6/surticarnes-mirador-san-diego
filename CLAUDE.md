@@ -33,7 +33,7 @@ Una vez que yo responda, propone cómo quedaría la **Sección 2** y espera mi c
 - **Propósito:** tienda en línea de la carnicería: catálogo con precios y pedidos pagados en línea que el cliente recoge en la tienda.
 - **Público:** vecinos del barrio Mirador San Diego y sus alrededores (uso principal desde el celular).
 - **Dominio:** por definir con el usuario.
-- **Repositorio:** por crear en GitHub (GitHub, rama `main` = producción). El proyecto de Supabase también está por crear.
+- **Repositorio:** por crear en GitHub (GitHub, rama `main` = producción). Proyecto de Supabase: `qtweoywuobbirjvlgwyz` (creado por el usuario el 2026-12-08, en una organización que el conector de Supabase de Claude no ve: las migraciones se aplican a mano en SQL Editor y luego se corre `permisos.sql`). La migración `20261207120000_tienda_inicial.sql` se aplicó el 2026-12-08 con las 37 pruebas en OK.
 - **Stack:** el de la plantilla (confirmado por el usuario el 2026-12-07):
   - Páginas HTML/CSS estáticas + JavaScript propio en `public/js/`, estilos en `public/css/`; publicación en Cloudflare Pages (cada envío a `main` se publica solo; comando `bash scripts/build-site.sh`, salida `dist`); base de datos y cuentas en Supabase; correos con Brevo.
   - **Mantenimiento automático** (`.github/workflows/mantenimiento.yml`, guía en `docs/mantenimiento.md`): en cada envío a `main` revisa el HTML compilado, enlaces, pruebas de Python, seguridad del código (Semgrep), claves filtradas (Gitleaks) y librerías (Retire.js); cada lunes y a mano, además, el sitio en vivo (Lighthouse con mínimos en `lighthouserc.json`, cabeceras, TLS, OWASP ZAP), `supabase/tests/permisos.sql` contra la base real y un respaldo cifrado. El ataque activo de ZAP solo corre a mano. Necesita en GitHub las variables `SITIO_URL`, `DOMINIO_RAIZ` y `PAGINAS_PRIVADAS`, y los secretos `SUPABASE_DB_URL` (cadena «Session pooler») y `RESPALDO_CLAVE`.
@@ -77,7 +77,7 @@ Una vez que yo responda, propone cómo quedaría la **Sección 2** y espera mi c
 - **No subir ajustes personales:** `.vscode/` y `.claude/settings.local.json` están en `.gitignore`; si aparecen en `git status`, no entran al commit.
 - **Antes del commit:** mostrar al usuario la lista de archivos cambiados y lo que hace cada cambio; trabajar en una rama aparte cuando el cambio es grande.
 - **Archivos del mantenimiento (`.github/workflows/`):** se entregan completos y ya corregidos (no fragmentos para pegar a mano), y se validan antes.
-- **Pendientes:** dominio; crear el repositorio de GitHub y el proyecto de Supabase; forma de integrar Nequi; paleta, tipografías, logo y fotos de productos; correo de contacto para `.well-known/security.txt`; política de privacidad y tratamiento de datos (Ley 1581 de 2012).
+- **Pendientes:** dominio; crear el repositorio de GitHub; forma de integrar Nequi; paleta, tipografías, logo y fotos de productos; correo de contacto para `.well-known/security.txt`; política de privacidad y tratamiento de datos (Ley 1581 de 2012).
 
 ---
 

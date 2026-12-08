@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ingresar · Surticarnes Mirador San Diego</title>
+    <meta name="description" content="Ingresa o crea tu cuenta para hacer pedidos en Surticarnes.">
+    <meta name="theme-color" content="#8b1e2d">
+    <link rel="preload" href="/public/fonts/bitter-700.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/public/fonts/source-sans-3-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/public/css/estilos.css?v=3">
+    <script src="/public/js/menu.js?v=1" defer></script>
+    <script src="/public/js/vendor/supabase-2.120.0.js" defer></script>
+    <script src="/public/js/sesion.js?v=3" defer></script>
+    <script src="/public/js/ingresar.js?v=1" defer></script>
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+    <div class="barra-superior">
+      <span aria-hidden="true">🏪</span> <strong>Recoge en la tienda</strong> ·
+      <span aria-hidden="true">📱</span> <strong>Paga con Nequi</strong>
+      <span class="barra-superior__horario">· <span aria-hidden="true">🕗</span> [DUEÑO: horario corto]</span>
+    </div>
+
+    <header class="encabezado">
+      <div class="contenedor encabezado__fila">
+        <a class="logo" href="/">Surticarnes<span>Mirador San Diego</span></a>
+
+        <nav class="menu" id="menu" aria-label="Menú principal">
+          <ul>
+            <li><a href="/#catalogo">Catálogo</a></li>
+            <li><a href="/#como-funciona">Cómo funciona</a></li>
+            <li><a href="/#ubicacion">Ubicación</a></li>
+            <li><a href="/ingresar" id="enlace-cuenta" aria-current="page">Ingresar</a></li>
+          </ul>
+        </nav>
+
+        <div class="encabezado__acciones">
+          <button class="menu-boton" type="button" id="menu-boton" aria-controls="menu" aria-expanded="false">
+            <span aria-hidden="true">☰</span>
+            <span class="solo-lector" id="menu-boton-texto">Abrir menú</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="contenido" class="acceso">
+      <div class="contenedor">
+        <div class="acceso__caja">
+          <!-- Mensaje general de la página (enlace del correo, sesión cerrada, falta de conexión). -->
+          <p class="mensaje" id="acceso-mensaje" role="status" hidden></p>
+
+          <!-- Se muestra cuando ya hay sesión iniciada. -->
+          <section id="ya-ingresaste" aria-labelledby="ya-titulo" hidden>
+            <h1 class="acceso__titulo" id="ya-titulo">Ya ingresaste</h1>
+            <p>Estás usando la cuenta <strong id="ya-correo"></strong>.</p>
+            <div class="acceso__acciones">
+              <a class="boton" href="/#catalogo">Ir al catálogo</a>
+              <button class="boton boton--secundario" type="button" id="cerrar-sesion">Cerrar sesión</button>
+            </div>
+          </section>
+
+          <!-- Ingresar y crear cuenta: dos pestañas. -->
+          <div id="acceso-formularios">
+            <div class="pestanas" role="tablist" aria-label="Ingresar o crear cuenta">
+              <button class="pestana" type="button" role="tab" id="pestana-ingresar" aria-controls="panel-ingresar" aria-selected="true">Ingresar</button>
+              <button class="pestana" type="button" role="tab" id="pestana-crear" aria-controls="panel-crear" aria-selected="false" tabindex="-1">Crear cuenta</button>
+            </div>
+
+            <section class="panel-acceso" role="tabpanel" id="panel-ingresar" aria-labelledby="pestana-ingresar">
+              <h1 class="acceso__titulo">Ingresa a tu cuenta</h1>
+              <form id="form-ingresar" novalidate>
+                <div class="campo">
+                  <label for="ingresar-correo">Correo electrónico</label>
+                  <input id="ingresar-correo" name="correo" type="email" inputmode="email" autocomplete="email" maxlength="254" required aria-describedby="ingresar-correo-error">
+                  <p class="campo__error" id="ingresar-correo-error"></p>
+                </div>
+                <div class="campo">
+                  <label for="ingresar-clave">Contraseña</label>
+                  <div class="campo__clave">
+                    <input id="ingresar-clave" name="clave" type="password" autocomplete="current-password" maxlength="72" required aria-describedby="ingresar-clave-error">
+                    <button class="campo__mostrar" type="button" aria-controls="ingresar-clave" aria-pressed="false">Mostrar</button>
+                  </div>
+                  <p class="campo__error" id="ingresar-clave-error"></p>
+                </div>
+                <p class="mensaje mensaje--error" id="ingresar-error" role="alert" hidden></p>
+                <div class="mensaje mensaje--aviso" id="ingresar-sin-confirmar" role="alert" hidden>
+                  <p>Primero confirma tu correo. Te enviamos un enlace a <strong id="ingresar-sin-confirmar-correo"></strong>.</p>
+                  <button class="boton boton--secundario" type="button" id="reenviar-enlace">Reenviar enlace</button>
+                  <p id="reenviar-resultado" role="status"></p>
+                </div>
+                <button class="boton acceso__enviar" type="submit">Ingresar</button>
+              </form>
+              <p class="acceso__enlaces">
+                <a href="#recuperar" id="ir-recuperar">¿Olvidaste tu contraseña?</a>
+                <a href="#crear" id="ir-crear">¿No tienes cuenta? Créala aquí</a>
+              </p>
+            </section>
+
+            <section class="panel-acceso" role="tabpanel" id="panel-crear" aria-labelledby="pestana-crear" hidden>
+              <h1 class="acceso__titulo">Crea tu cuenta</h1>
+              <p class="acceso__frase">Solo te toma un minuto y así puedes pedir y seguir tus pedidos.</p>
+              <form id="form-crear" novalidate>
+                <div class="campo">
+                  <label for="crear-nombre">Nombre completo</label>
+                  <input id="crear-nombre" name="nombre" type="text" autocomplete="name" maxlength="80" required aria-describedby="crear-nombre-error">
+                  <p class="campo__error" id="crear-nombre-error"></p>
+                </div>
+                <div class="campo">
+                  <label for="crear-celular">Celular (el de tu Nequi)</label>
+                  <input id="crear-celular" name="celular" type="tel" inputmode="numeric" autocomplete="tel" maxlength="14" required aria-describedby="crear-celular-ayuda crear-celular-error">
+                  <p class="campo__ayuda" id="crear-celular-ayuda">Lo usamos para el cobro con Nequi y para avisarte si hay novedades con tu pedido.</p>
+                  <p class="campo__error" id="crear-celular-error"></p>
+                </div>
+                <div class="campo">
+                  <label for="crear-correo">Correo electrónico</label>
+                  <input id="crear-correo" name="correo" type="email" inputmode="email" autocomplete="email" maxlength="254" required aria-describedby="crear-correo-error">
+                  <p class="campo__error" id="crear-correo-error"></p>
+                </div>
+                <div class="campo">
+                  <label for="crear-clave">Contraseña</label>
+                  <div class="campo__clave">
+                    <input id="crear-clave" name="clave" type="password" autocomplete="new-password" minlength="8" maxlength="72" required aria-describedby="crear-clave-ayuda crear-clave-error">
+                    <button class="campo__mostrar" type="button" aria-controls="crear-clave" aria-pressed="false">Mostrar</button>
+                  </div>
+                  <p class="campo__ayuda" id="crear-clave-ayuda">Mínimo 8 caracteres.</p>
+                  <p class="campo__error" id="crear-clave-error"></p>
+                </div>
+                <div class="campo campo--casilla">
+                  <input id="crear-acepto" name="acepto" type="checkbox" required aria-describedby="crear-acepto-error">
+                  <label for="crear-acepto">Acepto la <a href="/privacidad" target="_blank" rel="noopener">Política de privacidad</a> y las <a href="/condiciones" target="_blank" rel="noopener">Condiciones de compra</a>.</label>
+                  <p class="campo__error" id="crear-acepto-error"></p>
+                </div>
+                <p class="mensaje mensaje--error" id="crear-error" role="alert" hidden></p>
+                <button class="boton acceso__enviar" type="submit">Crear cuenta</button>
+              </form>
+              <p class="mensaje mensaje--exito" id="crear-exito" role="status" tabindex="-1" hidden></p>
+            </section>
+          </div>
+
+          <!-- Recuperar contraseña: se abre desde «¿Olvidaste tu contraseña?». -->
+          <section class="panel-acceso" id="panel-recuperar" aria-labelledby="recuperar-titulo" hidden>
+            <h1 class="acceso__titulo" id="recuperar-titulo">Recupera tu contraseña</h1>
+            <p class="acceso__frase">Escribe tu correo y te enviamos un enlace para crear una nueva.</p>
+            <form id="form-recuperar" novalidate>
+              <div class="campo">
+                <label for="recuperar-correo">Correo electrónico</label>
+                <input id="recuperar-correo" name="correo" type="email" inputmode="email" autocomplete="email" maxlength="254" required aria-describedby="recuperar-correo-error">
+                <p class="campo__error" id="recuperar-correo-error"></p>
+              </div>
+              <p class="mensaje mensaje--error" id="recuperar-error" role="alert" hidden></p>
+              <button class="boton acceso__enviar" type="submit">Enviar enlace</button>
+            </form>
+            <p class="mensaje mensaje--exito" id="recuperar-exito" role="status" hidden>Si ese correo está registrado, en unos minutos te llegará el enlace. Revisa también la carpeta de correo no deseado.</p>
+            <p class="acceso__enlaces"><a href="#ingresar" id="volver-ingresar">Volver a ingresar</a></p>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="pie">
+      <div class="contenedor">
+        <div class="pie__columnas">
+          <div>
+            <p class="pie__marca">Surticarnes Mirador San Diego</p>
+            <p>Carnes frescas para tu familia, en el barrio de siempre.</p>
+          </div>
+          <div>
+            <h2>Visítanos</h2>
+            <p>[DUEÑO: dirección]</p>
+            <p>[DUEÑO: horario]</p>
+          </div>
+          <div>
+            <h2>Contacto</h2>
+            <p>[DUEÑO: teléfono o WhatsApp]</p>
+          </div>
+          <div>
+            <h2>Información</h2>
+            <ul>
+              <li><a href="/privacidad">Política de privacidad</a></li>
+              <li><a href="/condiciones">Condiciones de compra</a></li>
+            </ul>
+          </div>
+        </div>
+        <p class="pie__legal">Pagos protegidos con Nequi · © 2026 Surticarnes Mirador San Diego. Todos los derechos reservados.</p>
+      </div>
+    </footer>
+  </body>
+</html>
