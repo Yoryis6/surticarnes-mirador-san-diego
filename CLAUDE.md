@@ -144,3 +144,19 @@ Cuando trabajen múltiples roles en una misma tarea, separa la respuesta por enc
 - **Fase 3 (Implementación):** `@techlead` + `@dev` crean la estructura de carpetas y escriben el código completo paso a paso.
 - **Fase 4 (Auditoría Móvil y QA):** `@qa` + `@ux` revisan el código en vista móvil y corrigen errores de flujo o diseño.
 - **Fase 5 (SEO y Lanzamiento):** `@devops` + `@po` configuran SEO técnico, el mantenimiento automático (`docs/mantenimiento.md`) y el checklist de salida a producción.
+
+## Herramientas del kit
+- Antes de escribir código con cualquier librería externa, consulta su documentación actual con context7.
+- Para buscar funciones y referencias usa serena (solo lectura) en vez de leer archivos completos.
+- Para probar páginas usa playwright: ábrelas, revisa la consola y los errores.
+- Antes de cada commit muestra la lista de archivos y corre una revisión de código.
+- Si una herramienta no está disponible, usa Grep, Read o búsqueda web y avísalo en la respuesta.
+---
+
+## MANTENIMIENTO SEGÚN LA GUÍA DEL 2026-12-20 — ESTADO: ACTIVO
+Pedido del usuario (2026-12-20): todos los proyectos con las mismas reglas de seguridad y mantenimiento que TYGUAS (versión de referencia en `H:\PROYECTOS\plantilla`).
+- Dos flujos: `.github/workflows/mantenimiento.yml` y `.github/workflows/mantenimiento-complementario.yml` (accesibilidad con `scripts/accesibilidad.cjs` —axe-core, WCAG 2.2 AA, celular y computador—, buscadores, pruebas de JavaScript, dominio y vigilancia diaria). Guía: `docs/mantenimiento-complementario.md`.
+- Activado antes de publicar: lo que necesita la dirección del sitio (Lighthouse, cabeceras, TLS, ZAP, dominio y vigilancia) se salta solo hasta crear la variable `SITIO_URL` (con una dirección provisional `*.pages.dev` se omiten los registros del dominio). Al publicar: `SITIO_URL`, `SITIO_PROVISIONAL`, `SUPABASE_URL`, `SUPABASE_PUBLICA` (variables) y, si faltan, los secretos `SUPABASE_DB_URL` y `RESPALDO_CLAVE` (los pone el usuario); en el dominio SPF, DMARC, CAA y DNSSEC.
+- Cambios del 2026-12-20: CSP con `style-src 'self'` (sin `'unsafe-inline'`: no hay estilos dentro del HTML), COOP `same-origin`, Permissions-Policy sin `interest-cohort`; flujo con permisos por trabajo, herramientas en versión fija y enlaces sin «.html». Accesibilidad: 0 violaciones en 3 páginas.
+- **Pendiente que deja en rojo «HTML del sitio compilado y enlaces»:** el pie y el formulario de cuenta enlazan `/privacidad` y `/condiciones`, que aún no existen. Hay que crearlas (la política de privacidad según la Ley 1581 de 2012) con el usuario; no se excluyen del revisor.
+- **Meta:** Lighthouse 100, cero errores de accesibilidad, cero vulnerabilidades altas, cabeceras y TLS en A o A+. Los mínimos de `lighthouserc.json` nunca se bajan sin permiso del usuario. Nunca se «arregla» una revisión quitándola o agregando una excepción sin revisarla y anotarla en «Falsos positivos».

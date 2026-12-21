@@ -35,9 +35,11 @@ on:
         type: boolean
         default: false
 
+# Solo lectura para todos los trabajos; el permiso de crear incidencias lo tiene únicamente
+# «auditoria» (corrección de la auditoría del 2026-12-14: antes lo tenían todos, incluidos los
+# que ejecutan herramientas de terceros).
 permissions:
   contents: read
-  issues: write
 
 concurrency:
   group: mantenimiento-${{ github.ref }}
@@ -53,7 +55,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
       - name: Compilar el sitio (igual que al publicar)
@@ -64,7 +66,9 @@ jobs:
           shopt -s nullglob globstar
           paginas=("${{ env.CARPETA_SITIO }}"/**/*.html)
           if [ ${#paginas[@]} -eq 0 ]; then echo "Todavía no hay páginas"; exit 0; fi
-          npx --yes html-validate "${paginas[@]}"
+          npx --yes html-validate@11.29.0 "${paginas[@]}"
+      # --fallback-extensions html: Cloudflare Pages sirve /panel desde panel.html (direcciones
+      # sin «.html»); sin esto el revisor creía rotos esos enlaces (falló así el 2026-12-10).
       - name: Buscar enlaces rotos
         if: hashFiles('dist/**/*.html') != ''
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
@@ -73,6 +77,7 @@ jobs:
             --no-progress
             --max-retries 2
             --accept "200..=299,403,429"
+            --fallback-extensions html
             --root-dir "${{ github.workspace }}/${{ env.CARPETA_SITIO }}"
             "${{ env.CARPETA_SITIO }}/**/*.html"
 
@@ -91,7 +96,7 @@ jobs:
   codigo:
     name: Análisis de seguridad del código
     runs-on: ubuntu-latest
-    container: semgrep/semgrep
+    container: semgrep/semgrep:1.189.0   # versión fija: Dependabot no la actualiza, revisarla a mano
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Analizar (OWASP Top 10, JavaScript, Python, secretos)
@@ -122,14 +127,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
       - name: Compilar el sitio
         run: |
           if [ -f package.json ]; then npm ci && npm run build; else bash scripts/build-site.sh; fi
       - name: Librerías JavaScript incluidas en el sitio
-        run: npx --yes retire --path "${{ env.CARPETA_SITIO }}" --severity low
+        run: npx --yes retire@6.1.2 --path "${{ env.CARPETA_SITIO }}" --severity low
       - name: Dependencias npm
         if: hashFiles('package-lock.json') != ''
         run: npm audit --audit-level=low
@@ -287,11 +292,14 @@ jobs:
       DB_URL: ${{ secrets.SUPABASE_DB_URL }}
       CLAVE: ${{ secrets.RESPALDO_CLAVE }}
     steps:
+      # Versión fija de la herramienta de Supabase: este paso maneja la clave de la base de datos,
+      # así que no se descarga «la última» sin revisarla. --db-url funciona en la versión 3
+      # (se quita en la 4: al actualizar, cambiarlo por --remote).
       - name: Exportar y cifrar
         if: env.DB_URL != '' && env.CLAVE != ''
         run: |
-          npx --yes supabase@latest db dump --db-url "$DB_URL" -f esquema.sql
-          npx --yes supabase@latest db dump --db-url "$DB_URL" --data-only -f datos.sql
+          npx --yes supabase@3.6.0 db dump --db-url "$DB_URL" -f esquema.sql
+          npx --yes supabase@3.6.0 db dump --db-url "$DB_URL" --data-only -f datos.sql
           tar -czf respaldo.tar.gz esquema.sql datos.sql
           gpg --batch --yes --pinentry-mode loopback --passphrase "$CLAVE" -c respaldo.tar.gz
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -307,6 +315,9 @@ jobs:
     needs: [html, pruebas, codigo, secretos, librerias, rendimiento, cabeceras, tls, intrusion_pasiva, supabase, intrusion_activa, respaldo]
     if: always()
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write   # para abrir la incidencia si algo falló
     steps:
       - name: Resumen
         run: |
