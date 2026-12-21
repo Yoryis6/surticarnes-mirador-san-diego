@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Condiciones de compra · Surticarnes Mirador San Diego</title>
+    <meta name="description" content="Cómo funcionan los pedidos en línea de Surticarnes Mirador San Diego: precios, pago con Nequi, recogida en la tienda y devoluciones.">
+    <meta name="theme-color" content="#8b1e2d">
+    <link rel="preload" href="/public/fonts/bitter-700.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/public/fonts/source-sans-3-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/public/css/estilos.css?v=4">
+    <script src="/public/js/menu.js?v=1" defer></script>
+    <script src="/public/js/vendor/supabase-2.120.0.js" defer></script>
+    <script src="/public/js/sesion.js?v=3" defer></script>
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+    <header class="encabezado">
+      <div class="contenedor encabezado__fila">
+        <a class="logo" href="/">Surticarnes<span>Mirador San Diego</span></a>
+
+        <nav class="menu" id="menu" aria-label="Menú principal">
+          <ul>
+            <li><a href="/#catalogo">Catálogo</a></li>
+            <li><a href="/#como-funciona">Cómo funciona</a></li>
+            <li><a href="/#ubicacion">Ubicación</a></li>
+            <li><a href="/ingresar" id="enlace-cuenta">Ingresar</a></li>
+          </ul>
+        </nav>
+
+        <div class="encabezado__acciones">
+          <button class="menu-boton" type="button" id="menu-boton" aria-controls="menu" aria-expanded="false">
+            <span aria-hidden="true">☰</span>
+            <span class="solo-lector" id="menu-boton-texto">Abrir menú</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="contenido" class="legal">
+      <div class="contenedor">
+        <article class="legal__caja">
+          <h1 class="legal__titulo">Condiciones de compra</h1>
+          <p class="legal__fecha">Vigentes desde el [DUEÑO: fecha de publicación].</p>
+          <p class="mensaje mensaje--aviso legal__pendiente">Borrador: los datos entre corchetes los completa el dueño de la carnicería antes de publicar. Se recomienda que un abogado revise este texto.</p>
+
+          <p>Estas condiciones explican cómo funcionan los pedidos en la tienda en línea de Surticarnes Mirador San Diego. Al hacer un pedido las aceptas. Tus derechos como consumidor están protegidos por la Ley 1480 de 2011 (Estatuto del Consumidor).</p>
+
+          <h2>1. Quién vende</h2>
+          <p>[DUEÑO: nombre completo], identificado con [DUEÑO: cédula o NIT], propietario de Surticarnes Mirador San Diego, ubicada en [DUEÑO: dirección de la tienda]. Contacto: [DUEÑO: teléfono o WhatsApp] y [DUEÑO: correo electrónico].</p>
+
+          <h2>2. Cuenta para pedir</h2>
+          <p>Cualquier persona puede ver el catálogo y los precios. Para hacer un pedido necesitas una cuenta con tu correo verificado. Eres responsable de cuidar tu contraseña.</p>
+
+          <h2>3. Productos y precios</h2>
+          <ul>
+            <li>Los precios están en pesos colombianos y son el valor final que pagas.</li>
+            <li>Vendemos por peso, desde media libra (0,5 lb) en adelante. Te cobramos exactamente la cantidad que pides, sin reajustes después.</li>
+            <li>El total de tu pedido lo calcula nuestro sistema con los precios del día en el momento de confirmar. Si un precio cambia mientras armas tu pedido, verás el total actualizado antes de pagar.</li>
+            <li>Las fotos son de referencia: cada corte puede variar un poco en forma y color.</li>
+          </ul>
+
+          <h2>4. Pago</h2>
+          <ul>
+            <li>El pago se hace en línea con Nequi [DUEÑO: o con la pasarela que se elija].</li>
+            <li>Tu pedido queda confirmado solo cuando Nequi nos confirma el pago. Mientras tanto aparece como «Esperando pago».</li>
+          </ul>
+
+          <h2>5. Recoger tu pedido</h2>
+          <ul>
+            <li>No hacemos domicilios: recoges tu pedido en la tienda, en [DUEÑO: dirección de la tienda], en el horario [DUEÑO: horario de atención].</li>
+            <li>Te avisamos cuando tu pedido esté «Listo para recoger». Al llegar, da tu nombre y el número de tu pedido.</li>
+            <li>Como la carne es un producto perecedero, te pedimos recogerlo [DUEÑO: plazo, por ejemplo «el mismo día»]. Mientras tanto lo guardamos refrigerado.</li>
+          </ul>
+
+          <h2>6. Si no hay producto o no puedes recogerlo</h2>
+          <ul>
+            <li>Si después de pagar no tenemos un producto, te avisamos y te devolvemos su valor por Nequi.</li>
+            <li>Si no puedes recoger tu pedido, avísanos lo antes posible y te devolvemos el dinero por Nequi.</li>
+            <li>Las devoluciones se hacen al mismo Nequi con el que pagaste, en un plazo máximo de [DUEÑO: confirmar, por ejemplo 5] días hábiles.</li>
+          </ul>
+
+          <h2>7. Calidad y garantía</h2>
+          <p>Revisa tu pedido al recogerlo. Si algo no está bien con la calidad o el peso, dínoslo en ese momento en la tienda y lo solucionamos: cambiamos el producto o te devolvemos su valor. Esto no reduce la garantía legal que te da el Estatuto del Consumidor.</p>
+
+          <h2>8. Derecho de retracto</h2>
+          <p>La ley excluye del derecho de retracto a los bienes perecederos (artículo 47 de la Ley 1480 de 2011). Por eso, una vez preparado tu pedido no aplica el retracto; sí aplican la devolución del punto 6 y la garantía del punto 7.</p>
+
+          <h2>9. Reversión del pago</h2>
+          <p>Si fuiste víctima de fraude, si pagaste algo que no pediste o si no recibiste tu pedido, puedes pedir la reversión del pago según el artículo 51 de la Ley 1480 de 2011. Escríbenos dentro de los 5 días hábiles siguientes a la fecha en que te enteraste.</p>
+
+          <h2>10. Preguntas, quejas y reclamos</h2>
+          <p>Escríbenos a [DUEÑO: correo electrónico] o por WhatsApp al [DUEÑO: número]. Te respondemos en máximo 15 días hábiles. Si no quedas satisfecho, puedes acudir a la Superintendencia de Industria y Comercio (SIC).</p>
+
+          <h2>11. Tus datos</h2>
+          <p>El uso de tus datos personales se explica en la <a href="/privacidad">Política de privacidad</a>.</p>
+
+          <h2>12. Cambios a estas condiciones</h2>
+          <p>Si cambiamos estas condiciones, publicaremos la nueva versión en esta página con su fecha. Cada pedido se rige por las condiciones vigentes el día en que lo hiciste.</p>
+
+          <p class="legal__volver"><a href="/">Volver al catálogo</a></p>
+        </article>
+      </div>
+    </main>
+
+    <footer class="pie">
+      <div class="contenedor">
+        <div class="pie__columnas">
+          <div>
+            <p class="pie__marca">Surticarnes Mirador San Diego</p>
+            <p>Carnes frescas para tu familia, en el barrio de siempre.</p>
+          </div>
+          <div>
+            <h2>Visítanos</h2>
+            <p>[DUEÑO: dirección]</p>
+            <p>[DUEÑO: horario]</p>
+          </div>
+          <div>
+            <h2>Contacto</h2>
+            <p>[DUEÑO: teléfono o WhatsApp]</p>
+          </div>
+          <div>
+            <h2>Información</h2>
+            <ul>
+              <li><a href="/privacidad">Política de privacidad</a></li>
+              <li><a href="/condiciones">Condiciones de compra</a></li>
+            </ul>
+          </div>
+        </div>
+        <p class="pie__legal">Pagos protegidos con Nequi · © 2026 Surticarnes Mirador San Diego. Todos los derechos reservados.</p>
+      </div>
+    </footer>
+  </body>
+</html>
