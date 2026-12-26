@@ -1,6 +1,6 @@
 # Arquitectura del sistema — Surticarnes Mirador San Diego
 
-Resumen corto para orientarse. La fuente completa y obligatoria es `CLAUDE.md` (y su copia `AGENTS.md`); si algo de aquí no coincide, manda `CLAUDE.md`.
+Resumen corto para orientarse. La fuente completa y obligatoria es `CLAUDE.md`; si algo de aquí no coincide, manda `CLAUDE.md`.
 
 ## Qué es
 Tienda en línea de la carnicería Surticarnes Mirador San Diego para los vecinos del barrio: catálogo público con precios por libra y pedidos (desde media libra) que el cliente registrado paga con Nequi y recoge en la tienda.
