@@ -118,6 +118,7 @@ se anota aquí y se configura en el archivo indicado. **Nunca se agrega una exce
 | Herramienta | Qué marca | Por qué no es un problema | Dónde se excluye |
 |---|---|---|---|
 | Gitleaks | `sb_publishable_…` | Es la clave **pública** de Supabase, hecha para el navegador. La secreta sí se detecta | `.gitleaks.toml` |
+| Lighthouse (buscadores) | Página con `noindex` (`ingresar`, `nueva-clave`) | Está fuera de Google a propósito. La página se omite de Lighthouse completo, también de velocidad; su accesibilidad se revisa con axe-core. Revisado el 2026-12-25 | Paso «Armar la lista de páginas» de `mantenimiento.yml` |
 | | | | |
 
 ## 8. Bitácora

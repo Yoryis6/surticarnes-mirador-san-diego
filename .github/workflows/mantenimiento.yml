@@ -169,7 +169,15 @@ jobs:
           {
             echo "urls<<FIN"
             echo "${{ vars.SITIO_URL }}/"
-            for p in ${{ vars.PAGINAS_LIGHTHOUSE }}; do echo "${{ vars.SITIO_URL }}/$p"; done
+            for p in ${{ vars.PAGINAS_LIGHTHOUSE }}; do
+              # Lighthouse baja la nota de buscadores a toda página con noindex, aunque sea a
+              # propósito (2026-12-25, ingresar.html). Se omite esa página y se avisa; los mínimos no se bajan.
+              if [ -f "$p.html" ] && grep -qiE '<meta[^>]+name="robots"[^>]+noindex' "$p.html"; then
+                echo "::notice::Lighthouse omite /$p: lleva noindex a propósito" >&2
+                continue
+              fi
+              echo "${{ vars.SITIO_URL }}/$p"
+            done
             echo "FIN"
           } >> "$GITHUB_OUTPUT"
       - uses: treosh/lighthouse-ci-action@3e7e23fb74242897f95c0ba9cabad3d0227b9b18 # 12.6.2
